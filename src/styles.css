@@ -15,7 +15,7 @@
   --ink:oklch(.16 .025 70); --ink-foreground:oklch(.97 .01 80); --ink-muted:oklch(.72 .02 75); --ink-border:oklch(.32 .025 70); --brand-light:oklch(.76 .15 155);
   --hero:oklch(.15 .025 70); --hero-panel:oklch(.2 .025 70); --hero-step:oklch(.23 .025 70); --hero-border:oklch(.36 .025 70 / 60%); --hero-foreground:oklch(.98 .008 80); --hero-muted:oklch(.72 .02 75);
 }
-@layer base { *{border-color:var(--color-border)} html{scroll-behavior:smooth} body{margin:0;background:var(--color-background);color:var(--color-foreground);font-family:var(--font-sans)} button,a{-webkit-tap-highlight-color:transparent} ::selection{background:color-mix(in oklab,var(--primary) 28%,transparent)} }
+@layer base { *{border-color:var(--color-border)} html{scroll-behavior:smooth} body{margin:0;background:var(--color-background);color:var(--color-foreground);font-family:var(--font-sans)} button,a{-webkit-tap-highlight-color:transparent} ::selection{background:color-mix(in oklab,var(--primary) 28%,transparent)} .marketing-site,.marketing-site *{border-color:var(--border)} }
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @utility animate-rise{animation:rise .7s cubic-bezier(.22,.8,.24,1) both}
 .marketing-site {

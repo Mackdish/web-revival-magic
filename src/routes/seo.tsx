@@ -1,6 +1,6 @@
 import { pageSchema } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { Search } from "lucide-react";
+import { FileText, Gauge, MapPin, Search } from "lucide-react";
 import { CapabilityPage } from "@/components/marketing/content-page";
 
 export const Route = createFileRoute("/seo")({
@@ -9,5 +9,5 @@ export const Route = createFileRoute("/seo")({
 });
 
 function Page() {
-  return <CapabilityPage eyebrow="SEO" title="Be easier to find when customers are already looking." description="Local and technical SEO built around the searches that matter to your business." closingTitle="Want to know what is holding your search visibility back?" groups={[{ title: "Local SEO", description: "Improve local search and Maps visibility.", items: ["Google Business Profile", "Local pages", "Categories", "Reviews guidance"], icon: Search }, { title: "Technical SEO", description: "Fix the foundations behind crawlability and performance.", items: ["Indexing", "Page structure", "Mobile experience", "Performance"], icon: Search }, { title: "On-page SEO", description: "Make important pages clearer to search engines and customers.", items: ["Search intent", "Titles and descriptions", "Internal links", "Content structure"], icon: Search }, { title: "Search strategy", description: "Prioritise pages and topics around what customers search for.", items: ["Keyword research", "Competitor review", "Content planning", "Measurement"], icon: Search }]} />;
+  return <CapabilityPage eyebrow="SEO" title="Be easier to find when customers are already looking." description="We help the right people find you on Google Search and Maps. It takes months, not days, and nobody can honestly promise first place." closingTitle="See how you appear on Google today." sectionTitle={"Fix, explain, then build."} sectionDescription={"First we remove what stops Google reading your site. Then we improve the pages that sell."} priceNote={"Google Business Profile optimisation is included from KSh 15,000 a month. A full SEO programme is part of Scale, from KSh 50,000 a month."} groups={[{ title: "Local SEO", description: "Show up for people searching near you, with correct details.", items: ["Google Business Profile", "Local pages", "Categories", "Reviews guidance"], icon: MapPin }, { title: "Technical SEO", description: "Make sure Google can read your site and phones can load it.", items: ["Indexing", "Page structure", "Mobile experience", "Performance"], icon: Gauge }, { title: "On-page SEO", description: "Make each page answer one search clearly.", items: ["Search intent", "Titles and descriptions", "Internal links", "Content structure"], icon: FileText }, { title: "Search strategy", description: "Decide what to write next, based on what customers type.", items: ["Keyword research", "Competitor review", "Content planning", "Measurement"], icon: Search }]} />;
 }

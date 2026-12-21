@@ -14,3 +14,9 @@
 # Scroll animations
 - [x] Add subtle public-page reveals and staggered groups with reduced-motion support.
 - [x] Verify scrolling, page navigation, and mobile display.
+
+# Public page refinement
+- [x] Rewrite public copy around enquiries, and show real projects on the homepage and service pages.
+- [x] Give each insight article its own content and an accurate reading time.
+- [x] Accept websites, handles or business names in the forms, and keep a WhatsApp fallback link.
+- [ ] Run the full production build before publishing.

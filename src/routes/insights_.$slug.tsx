@@ -1,6 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/marketing/layout";
+import { articleBodies } from "@/content/article-bodies";
+import { readTime } from "@/content/read-time";
 import { articles } from "@/content/site";
 import { articleSchema } from "@/lib/seo";
 
@@ -11,7 +14,7 @@ export const Route = createFileRoute("/insights_/$slug")({
     return { article };
   },
   head: ({ loaderData }) => loaderData ? ({ meta: [
-    { title: loaderData.article.title + ", Mackdish Solutions" },
+    { title: loaderData.article.title + " | Mackdish" },
     { name: "description", content: loaderData.article.excerpt },
     { property: "og:title", content: loaderData.article.title },
     { property: "og:description", content: loaderData.article.excerpt },
@@ -23,5 +26,25 @@ export const Route = createFileRoute("/insights_/$slug")({
 
 function Page() {
   const { article } = Route.useLoaderData();
-  return <article className="py-20 sm:py-28"><Container className="max-w-3xl"><Link to="/insights" className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4"/>Back to insights</Link><p className="mt-12 text-xs font-bold uppercase text-primary">{article.category} · {article.readTime}</p><h1 className="mt-5 font-display text-4xl font-semibold leading-tight sm:text-6xl">{article.title}</h1><p className="mt-6 text-xl leading-8 text-muted-foreground">{article.excerpt}</p><div className="prose prose-neutral mt-12 max-w-none"><p>{article.excerpt}</p><h2>Start with the customer journey</h2><p>Map how a prospective customer discovers the business, what information they need, which action you want them to take, and how you will follow up. The right channel mix depends on the commercial objective, audience and available evidence.</p><h2>Connect the channels</h2><p>Search, social media, landing pages, WhatsApp and advertising work better when each has a clear role. Avoid treating every channel as a separate content calendar without a shared goal.</p><h2>Measure useful signals</h2><p>Track meaningful outcomes such as enquiries, qualified leads and conversions rather than relying only on impressions or follower counts.</p><div className="mt-12 border-t pt-8"><p className="text-sm text-muted-foreground">Need help applying this to your business?</p><Link to="/digital-audit" className="mt-3 inline-flex text-sm font-semibold text-primary">Request a free digital audit</Link></div></div></Container></article>;
+  const body = articleBodies[article.slug];
+  const more = articles.filter((item) => item.slug !== article.slug).sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category)).slice(0, 2);
+  return <article className="py-16 sm:py-24"><Container className="max-w-3xl">
+    <Link to="/insights" className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4"/>All guides</Link>
+    <p className="mt-10 text-xs font-bold uppercase text-primary">{article.category} · {readTime(article.slug)}</p>
+    <h1 className="mt-5 font-display text-4xl font-semibold leading-tight sm:text-5xl">{article.title}</h1>
+    <p className="mt-6 text-xl leading-8 text-muted-foreground">{body?.intro ?? article.excerpt}</p>
+    {body?.sections.map((section) => <section key={section.heading} className="mt-12">
+      <div>
+        <h2 className="font-display text-2xl font-semibold sm:text-3xl">{section.heading}</h2>
+        {section.paragraphs?.map((text) => <p key={text} className="mt-4 text-base leading-8 text-foreground/90">{text}</p>)}
+        {section.list && <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-7 text-foreground/90 marker:text-primary">{section.list.map((item) => <li key={item} className="pl-1">{item}</li>)}</ul>}
+      </div>
+    </section>)}
+    <aside className="mt-14 border border-primary/40 bg-card p-7 sm:p-8">
+      <p className="font-display text-2xl font-bold uppercase">Want a second pair of eyes?</p>
+      <p className="mt-3 text-sm leading-7 text-muted-foreground">Send us your website, page or business name. We’ll tell you the first three things we would change.</p>
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4"><Button asChild size="lg"><Link to="/digital-audit">Get a free digital audit<ArrowRight/></Link></Button>{body && body.next.to !== "/digital-audit" && <Link to={body.next.to} className="text-sm font-semibold text-primary hover:underline">{body.next.label}</Link>}</div>
+    </aside>
+    <nav aria-label="More guides" className="mt-14 border-t pt-8"><p className="text-xs font-bold uppercase text-primary">Read next</p><ul className="mt-4 space-y-4">{more.map((item) => <li key={item.slug}><Link to="/insights/$slug" params={{ slug: item.slug }} className="font-display text-xl font-semibold hover:text-primary">{item.title}</Link></li>)}</ul></nav>
+  </Container></article>;
 }

@@ -6,14 +6,16 @@ export function Brand() {
   return (
     <Link
       to="/"
-      className="group inline-flex items-center"
+      className="group inline-flex items-center gap-3"
       aria-label="Mackdish Solutions home"
     >
       <img
         src={logoAsset.url}
-        alt="Mackdish Solutions"
+        alt=""
         className="h-11 w-auto object-contain"
       />
+      {/* The lettering inside the logo is dark, so spell the name out on dark backgrounds. */}
+      <span className="font-display text-lg font-bold uppercase leading-none">Mackdish<span className="block text-xs text-primary">Solutions</span></span>
     </Link>
   );
 }

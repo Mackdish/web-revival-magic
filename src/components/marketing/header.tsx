@@ -15,7 +15,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild variant="outline" className="hidden h-10 sm:inline-flex"><Link to="/account">My account</Link></Button>
-          <Button asChild className="cyan-action hidden h-11 font-display text-base font-bold uppercase sm:inline-flex"><Link to="/digital-audit">Get a Free Digital Audit</Link></Button>
+          <Button asChild className="cyan-action hidden h-11 font-display text-base font-bold uppercase sm:inline-flex"><Link to="/digital-audit">Free digital audit</Link></Button>
           <Sheet>
             <SheetTrigger asChild><Button variant="outline" size="icon" className="xl:hidden" aria-label="Open navigation"><Menu /></Button></SheetTrigger>
             <SheetContent className="marketing-site w-[min(88vw,24rem)]">
@@ -24,7 +24,7 @@ export function SiteHeader() {
                 {navigation.map((item) => <SheetClose asChild key={item.to}><Link to={item.to} className="border-b py-4 text-lg font-semibold">{item.label}</Link></SheetClose>)}
                  <SheetClose asChild><Link to="/account" className="border-b py-4 text-lg font-semibold">My account</Link></SheetClose>
               </nav>
-              <SheetClose asChild><Button asChild size="lg" className="mt-8 w-full"><Link to="/digital-audit">Get a Free Digital Audit</Link></Button></SheetClose>
+              <SheetClose asChild><Button asChild size="lg" className="mt-8 w-full"><Link to="/digital-audit">Free digital audit</Link></Button></SheetClose>
             </SheetContent>
           </Sheet>
         </div>

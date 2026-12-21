@@ -93,11 +93,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       "@graph": [
         { "@type": "Organization", "@id": "https://mackdish.store/#organization",
           name: "Mackdish Solutions", url: "https://mackdish.store/", logo: "https://mackdish.store/logo.svg",
-          email: "info@mackdish.store", telephone: "+254705186502",
+          email: "support@mackdish.store", telephone: "+254705186502",
           sameAs: ["https://facebook.com/mackdishsolutions", "https://www.linkedin.com/company/mackdish-solutions", "https://instagram.com/mackdishsolutions"] },
         { "@type": "LocalBusiness", "@id": "https://mackdish.store/#localbusiness",
-          name: "Mackdish Solutions", url: "https://mackdish.store/", telephone: "+254705186502", email: "info@mackdish.store",
-          address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
+          name: "Mackdish Solutions", url: "https://mackdish.store/", telephone: "+254705186502", email: "support@mackdish.store",
+          address: { "@type": "PostalAddress", streetAddress: "Kimathi Street", addressLocality: "Nairobi", addressCountry: "KE" },
+          openingHoursSpecification: [
+            { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
+            { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "13:00" },
+          ],
           parentOrganization: { "@id": "https://mackdish.store/#organization" } },
         { "@type": "WebSite", "@id": "https://mackdish.store/#website", url: "https://mackdish.store/",
           name: "Mackdish Solutions", inLanguage: "en-KE", publisher: { "@id": "https://mackdish.store/#organization" } },

@@ -49,53 +49,47 @@ import {
   type ViewId,
 } from "@/components/crm/views";
 import { cn } from "@/lib/utils";
+import { NotFoundComponent } from "@/components/not-found";
+import { MarketingShell } from "@/components/marketing/shell";
 
-export const Route = createFileRoute("/dashboard")({
+export const Route = createFileRoute("/cazola")({
   ssr: false,
+  // No title or description of its own, so the address looks like any missing page if shared or crawled.
   head: () => ({
-    meta: [
-      { title: "Workspace | Mackdish Solutions" },
-      { name: "description", content: "Private Mackdish sales, clients and projects workspace." },
-      { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Workspace | Mackdish Solutions" },
-      {
-        property: "og:description",
-        content: "Private Mackdish sales, clients and projects workspace.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
+    meta: [{ name: "robots", content: "noindex, nofollow, noarchive" }],
   }),
   component: AdminPage,
 });
 
-/** The dashboard is admin-only: anyone else is signed out and sent to the sign-in page. */
+/**
+ * The private workspace. Only a signed-in admin sees it; everyone else, signed in or not,
+ * gets the ordinary 404 page, so the address never confirms that a workspace exists here.
+ * Row-level security still protects the data itself.
+ */
 function AdminPage() {
   const navigate = useNavigate();
-  const [userId, setUserId] = useState<string | null>(null);
-  const [checking, setChecking] = useState(true);
-  const [error, setError] = useState("");
+  const [state, setState] = useState<"checking" | "denied" | { userId: string }>("checking");
 
   useEffect(() => {
     let cancelled = false;
+    let admin = false;
     const verify = async () => {
       try {
         const user = await getCurrentUser();
-        if (!user) return void navigate({ to: "/login", replace: true });
-        if ((await getCrmRole(user.id)) !== "admin") {
-          await signOut();
-          return void navigate({ to: "/login", replace: true });
+        if (user && (await getCrmRole(user.id)) === "admin") {
+          admin = true;
+          if (!cancelled) setState({ userId: user.id });
+          return;
         }
-        if (!cancelled) setUserId(user.id);
-      } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : "Unable to verify admin access.");
-      } finally {
-        if (!cancelled) setChecking(false);
+      } catch {
+        // Treat any failure as no access.
       }
+      if (!cancelled) setState("denied");
     };
     void verify();
-    const listener = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) void navigate({ to: "/login", replace: true });
+    const listener = supabase.auth.onAuthStateChange((event) => {
+      // After an admin signs out, leave the workspace instead of showing an empty shell.
+      if (admin && event === "SIGNED_OUT") void navigate({ to: "/login", replace: true });
     });
     return () => {
       cancelled = true;
@@ -103,28 +97,15 @@ function AdminPage() {
     };
   }, [navigate]);
 
-  if (checking)
+  if (state === "checking") return <div className="min-h-screen bg-background" />;
+  if (state === "denied")
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-slate-300">
-        Verifying admin access…
-      </div>
-    );
-  if (!userId)
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-center text-slate-300">
-        <div>
-          <p className="text-lg font-semibold text-white">Admin access is unavailable</p>
-          <p className="mt-2 max-w-md text-sm text-slate-500">
-            {error || "Your account is not authorized to use this workspace."}
-          </p>
-          <Btn className="mt-6" onClick={() => void navigate({ to: "/login", replace: true })}>
-            Go to sign in
-          </Btn>
-        </div>
-      </div>
+      <MarketingShell>
+        <NotFoundComponent />
+      </MarketingShell>
     );
   return (
-    <CrmProvider userId={userId}>
+    <CrmProvider userId={state.userId}>
       <Workspace />
     </CrmProvider>
   );

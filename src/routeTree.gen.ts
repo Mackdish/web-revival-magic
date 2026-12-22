@@ -17,7 +17,7 @@ import { Route as AutomationAiRouteImport } from './routes/automation-ai'
 import { Route as BlogManagementRouteImport } from './routes/blog-management'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CazolaRouteImport } from './routes/cazola'
 import { Route as DigitalAuditRouteImport } from './routes/digital-audit'
 import { Route as DigitalMarketingRouteImport } from './routes/digital-marketing'
 import { Route as InsightsRouteImport } from './routes/insights'
@@ -73,9 +73,9 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const CazolaRoute = CazolaRouteImport.update({
+  id: '/cazola',
+  path: '/cazola',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DigitalAuditRoute = DigitalAuditRouteImport.update({
@@ -158,7 +158,7 @@ export interface FileRoutesByFullPath {
   '/blog-management': typeof BlogManagementRoute
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
-  '/dashboard': typeof DashboardRoute
+  '/cazola': typeof CazolaRoute
   '/digital-audit': typeof DigitalAuditRoute
   '/digital-marketing': typeof DigitalMarketingRoute
   '/insights': typeof InsightsRoute
@@ -183,7 +183,7 @@ export interface FileRoutesByTo {
   '/blog-management': typeof BlogManagementRoute
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
-  '/dashboard': typeof DashboardRoute
+  '/cazola': typeof CazolaRoute
   '/digital-audit': typeof DigitalAuditRoute
   '/digital-marketing': typeof DigitalMarketingRoute
   '/insights': typeof InsightsRoute
@@ -209,7 +209,7 @@ export interface FileRoutesById {
   '/blog-management': typeof BlogManagementRoute
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
-  '/dashboard': typeof DashboardRoute
+  '/cazola': typeof CazolaRoute
   '/digital-audit': typeof DigitalAuditRoute
   '/digital-marketing': typeof DigitalMarketingRoute
   '/insights': typeof InsightsRoute
@@ -236,7 +236,7 @@ export interface FileRouteTypes {
     | '/blog-management'
     | '/case-studies'
     | '/contact'
-    | '/dashboard'
+    | '/cazola'
     | '/digital-audit'
     | '/digital-marketing'
     | '/insights'
@@ -261,7 +261,7 @@ export interface FileRouteTypes {
     | '/blog-management'
     | '/case-studies'
     | '/contact'
-    | '/dashboard'
+    | '/cazola'
     | '/digital-audit'
     | '/digital-marketing'
     | '/insights'
@@ -286,7 +286,7 @@ export interface FileRouteTypes {
     | '/blog-management'
     | '/case-studies'
     | '/contact'
-    | '/dashboard'
+    | '/cazola'
     | '/digital-audit'
     | '/digital-marketing'
     | '/insights'
@@ -312,7 +312,7 @@ export interface RootRouteChildren {
   BlogManagementRoute: typeof BlogManagementRoute
   CaseStudiesRoute: typeof CaseStudiesRoute
   ContactRoute: typeof ContactRoute
-  DashboardRoute: typeof DashboardRoute
+  CazolaRoute: typeof CazolaRoute
   DigitalAuditRoute: typeof DigitalAuditRoute
   DigitalMarketingRoute: typeof DigitalMarketingRoute
   InsightsRoute: typeof InsightsRoute
@@ -387,11 +387,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/cazola': {
+      id: '/cazola'
+      path: '/cazola'
+      fullPath: '/cazola'
+      preLoaderRoute: typeof CazolaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digital-audit': {
@@ -504,7 +504,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogManagementRoute: BlogManagementRoute,
   CaseStudiesRoute: CaseStudiesRoute,
   ContactRoute: ContactRoute,
-  DashboardRoute: DashboardRoute,
+  CazolaRoute: CazolaRoute,
   DigitalAuditRoute: DigitalAuditRoute,
   DigitalMarketingRoute: DigitalMarketingRoute,
   InsightsRoute: InsightsRoute,

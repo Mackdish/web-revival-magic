@@ -24,3 +24,4 @@
 - Keep invoice balances and statuses in database triggers (`crm_apply_payment`, `crm_invoice_status`); the dashboard records payments as rows and must not write `paid` or `status` from payment screens, or totals will double-count.
 - Show Overdue invoices and follow-ups as computed states from due dates in the dashboard, not stored statuses; stored values go stale overnight.
 - Keep CRM schema changes additive and apply each migration to the Cloud database before merging dashboard code that reads its columns.
+- Serve the admin workspace only at `/cazola`, and show the ordinary 404 page inside the public header and footer to anyone who is not a signed-in admin; never link to it from public pages, robots.txt or the sitemap. The address hides the workspace but does not protect it — the admin role check and row-level security do.

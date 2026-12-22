@@ -24,6 +24,7 @@ export type Database = {
           deal_id: string | null
           id: string
           lead_id: string | null
+          project_id: string | null
           title: string
           type: string
         }
@@ -36,6 +37,7 @@ export type Database = {
           deal_id?: string | null
           id?: string
           lead_id?: string | null
+          project_id?: string | null
           title: string
           type: string
         }
@@ -48,6 +50,7 @@ export type Database = {
           deal_id?: string | null
           id?: string
           lead_id?: string | null
+          project_id?: string | null
           title?: string
           type?: string
         }
@@ -171,12 +174,25 @@ export type Database = {
           created_at: string | null
           created_by: string | null
           email: string | null
+          health_contact: number | null
+          health_payment: number | null
+          health_results: number | null
+          health_satisfaction: number | null
+          health_usage: number | null
           id: string
           industry: string | null
+          kra_pin: string | null
+          last_contact_at: string | null
           location: string | null
           name: string
           notes: string | null
           phone: string | null
+          plan: string | null
+          plan_price: number
+          plan_start: string | null
+          plan_status: string
+          renewal_date: string | null
+          source: string | null
           status: string | null
           updated_at: string | null
           website: string | null
@@ -185,12 +201,25 @@ export type Database = {
           created_at?: string | null
           created_by?: string | null
           email?: string | null
+          health_contact?: number | null
+          health_payment?: number | null
+          health_results?: number | null
+          health_satisfaction?: number | null
+          health_usage?: number | null
           id?: string
           industry?: string | null
+          kra_pin?: string | null
+          last_contact_at?: string | null
           location?: string | null
           name: string
           notes?: string | null
           phone?: string | null
+          plan?: string | null
+          plan_price?: number
+          plan_start?: string | null
+          plan_status?: string
+          renewal_date?: string | null
+          source?: string | null
           status?: string | null
           updated_at?: string | null
           website?: string | null
@@ -199,12 +228,25 @@ export type Database = {
           created_at?: string | null
           created_by?: string | null
           email?: string | null
+          health_contact?: number | null
+          health_payment?: number | null
+          health_results?: number | null
+          health_satisfaction?: number | null
+          health_usage?: number | null
           id?: string
           industry?: string | null
+          kra_pin?: string | null
+          last_contact_at?: string | null
           location?: string | null
           name?: string
           notes?: string | null
           phone?: string | null
+          plan?: string | null
+          plan_price?: number
+          plan_start?: string | null
+          plan_status?: string
+          renewal_date?: string | null
+          source?: string | null
           status?: string | null
           updated_at?: string | null
           website?: string | null
@@ -260,11 +302,15 @@ export type Database = {
       }
       crm_deals: {
         Row: {
+          closed_at: string | null
           company_id: string | null
           created_at: string | null
           expected_close: string | null
           id: string
+          lead_id: string | null
+          lost_reason: string | null
           name: string
+          notes: string | null
           owner_id: string | null
           service: string | null
           stage: string | null
@@ -272,11 +318,15 @@ export type Database = {
           value: number | null
         }
         Insert: {
+          closed_at?: string | null
           company_id?: string | null
           created_at?: string | null
           expected_close?: string | null
           id?: string
+          lead_id?: string | null
+          lost_reason?: string | null
           name: string
+          notes?: string | null
           owner_id?: string | null
           service?: string | null
           stage?: string | null
@@ -284,11 +334,15 @@ export type Database = {
           value?: number | null
         }
         Update: {
+          closed_at?: string | null
           company_id?: string | null
           created_at?: string | null
           expected_close?: string | null
           id?: string
+          lead_id?: string | null
+          lost_reason?: string | null
           name?: string
+          notes?: string | null
           owner_id?: string | null
           service?: string | null
           stage?: string | null
@@ -311,11 +365,17 @@ export type Database = {
           company_id: string | null
           created_at: string | null
           due_date: string | null
+          etims_number: string | null
           id: string
+          issued_on: string | null
+          kind: string
+          notes: string | null
           number: string
           paid: number | null
           project_id: string | null
+          quote_id: string | null
           status: string | null
+          tax_withheld: number
           updated_at: string | null
         }
         Insert: {
@@ -323,11 +383,17 @@ export type Database = {
           company_id?: string | null
           created_at?: string | null
           due_date?: string | null
+          etims_number?: string | null
           id?: string
+          issued_on?: string | null
+          kind?: string
+          notes?: string | null
           number: string
           paid?: number | null
           project_id?: string | null
+          quote_id?: string | null
           status?: string | null
+          tax_withheld?: number
           updated_at?: string | null
         }
         Update: {
@@ -335,11 +401,17 @@ export type Database = {
           company_id?: string | null
           created_at?: string | null
           due_date?: string | null
+          etims_number?: string | null
           id?: string
+          issued_on?: string | null
+          kind?: string
+          notes?: string | null
           number?: string
           paid?: number | null
           project_id?: string | null
+          quote_id?: string | null
           status?: string | null
+          tax_withheld?: number
           updated_at?: string | null
         }
         Relationships: [
@@ -361,50 +433,107 @@ export type Database = {
       }
       crm_leads: {
         Row: {
+          area: string | null
           campaign_id: string | null
+          closed_at: string | null
           company: string | null
           company_id: string | null
+          contact_id: string | null
+          contact_role: string | null
           created_at: string | null
+          deal_id: string | null
           email: string | null
           id: string
+          last_contacted_at: string | null
+          lost_reason: string | null
           name: string
+          next_action: string | null
+          next_follow_up: string | null
           notes: string | null
+          observation: string | null
           owner_id: string | null
+          permission: string
           phone: string | null
+          score_authority: number | null
+          score_budget: number | null
+          score_intent: number | null
+          score_need: number | null
+          score_timeline: number | null
+          segment: string | null
+          service_interest: string | null
           source: string | null
           status: string | null
+          touches: number
           updated_at: string | null
           value: number | null
         }
         Insert: {
+          area?: string | null
           campaign_id?: string | null
+          closed_at?: string | null
           company?: string | null
           company_id?: string | null
+          contact_id?: string | null
+          contact_role?: string | null
           created_at?: string | null
+          deal_id?: string | null
           email?: string | null
           id?: string
+          last_contacted_at?: string | null
+          lost_reason?: string | null
           name: string
+          next_action?: string | null
+          next_follow_up?: string | null
           notes?: string | null
+          observation?: string | null
           owner_id?: string | null
+          permission?: string
           phone?: string | null
+          score_authority?: number | null
+          score_budget?: number | null
+          score_intent?: number | null
+          score_need?: number | null
+          score_timeline?: number | null
+          segment?: string | null
+          service_interest?: string | null
           source?: string | null
           status?: string | null
+          touches?: number
           updated_at?: string | null
           value?: number | null
         }
         Update: {
+          area?: string | null
           campaign_id?: string | null
+          closed_at?: string | null
           company?: string | null
           company_id?: string | null
+          contact_id?: string | null
+          contact_role?: string | null
           created_at?: string | null
+          deal_id?: string | null
           email?: string | null
           id?: string
+          last_contacted_at?: string | null
+          lost_reason?: string | null
           name?: string
+          next_action?: string | null
+          next_follow_up?: string | null
           notes?: string | null
+          observation?: string | null
           owner_id?: string | null
+          permission?: string
           phone?: string | null
+          score_authority?: number | null
+          score_budget?: number | null
+          score_intent?: number | null
+          score_need?: number | null
+          score_timeline?: number | null
+          segment?: string | null
+          service_interest?: string | null
           source?: string | null
           status?: string | null
+          touches?: number
           updated_at?: string | null
           value?: number | null
         }
@@ -588,42 +717,63 @@ export type Database = {
       }
       crm_projects: {
         Row: {
+          actual_hours: number | null
           company_id: string | null
           created_at: string | null
           deal_id: string | null
           due_date: string | null
+          estimated_hours: number | null
+          handed_over_on: string | null
           id: string
           name: string
+          notes: string | null
+          outside_cost: number
           owner_id: string | null
+          price: number
           progress: number | null
+          satisfaction: number | null
           service: string | null
           start_date: string | null
           status: string | null
           updated_at: string | null
         }
         Insert: {
+          actual_hours?: number | null
           company_id?: string | null
           created_at?: string | null
           deal_id?: string | null
           due_date?: string | null
+          estimated_hours?: number | null
+          handed_over_on?: string | null
           id?: string
           name: string
+          notes?: string | null
+          outside_cost?: number
           owner_id?: string | null
+          price?: number
           progress?: number | null
+          satisfaction?: number | null
           service?: string | null
           start_date?: string | null
           status?: string | null
           updated_at?: string | null
         }
         Update: {
+          actual_hours?: number | null
           company_id?: string | null
           created_at?: string | null
           deal_id?: string | null
           due_date?: string | null
+          estimated_hours?: number | null
+          handed_over_on?: string | null
           id?: string
           name?: string
+          notes?: string | null
+          outside_cost?: number
           owner_id?: string | null
+          price?: number
           progress?: number | null
+          satisfaction?: number | null
           service?: string | null
           start_date?: string | null
           status?: string | null
@@ -652,8 +802,12 @@ export type Database = {
           company_id: string | null
           created_at: string | null
           deal_id: string | null
+          decided_on: string | null
           id: string
+          lead_id: string | null
           number: string
+          scope: string | null
+          sent_on: string | null
           status: string | null
           title: string
           updated_at: string | null
@@ -664,8 +818,12 @@ export type Database = {
           company_id?: string | null
           created_at?: string | null
           deal_id?: string | null
+          decided_on?: string | null
           id?: string
+          lead_id?: string | null
           number: string
+          scope?: string | null
+          sent_on?: string | null
           status?: string | null
           title: string
           updated_at?: string | null
@@ -676,8 +834,12 @@ export type Database = {
           company_id?: string | null
           created_at?: string | null
           deal_id?: string | null
+          decided_on?: string | null
           id?: string
+          lead_id?: string | null
           number?: string
+          scope?: string | null
+          sent_on?: string | null
           status?: string | null
           title?: string
           updated_at?: string | null
@@ -705,6 +867,7 @@ export type Database = {
           assigned_to: string | null
           company_id: string | null
           completed: boolean | null
+          completed_at: string | null
           created_at: string | null
           created_by: string | null
           deal_id: string | null
@@ -713,12 +876,14 @@ export type Database = {
           id: string
           lead_id: string | null
           priority: string | null
+          project_id: string | null
           title: string
         }
         Insert: {
           assigned_to?: string | null
           company_id?: string | null
           completed?: boolean | null
+          completed_at?: string | null
           created_at?: string | null
           created_by?: string | null
           deal_id?: string | null
@@ -727,12 +892,14 @@ export type Database = {
           id?: string
           lead_id?: string | null
           priority?: string | null
+          project_id?: string | null
           title: string
         }
         Update: {
           assigned_to?: string | null
           company_id?: string | null
           completed?: boolean | null
+          completed_at?: string | null
           created_at?: string | null
           created_by?: string | null
           deal_id?: string | null
@@ -741,6 +908,7 @@ export type Database = {
           id?: string
           lead_id?: string | null
           priority?: string | null
+          project_id?: string | null
           title?: string
         }
         Relationships: [

@@ -22,6 +22,13 @@
       "when": 1790631204060,
       "tag": "0002_customer_inquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797940000000,
+      "tag": "0003_crm_working_fields",
+      "breakpoints": true
     }
   ]
 }

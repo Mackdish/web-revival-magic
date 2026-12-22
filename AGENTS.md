@@ -21,3 +21,6 @@
 - Keep insight detail routes un-nested from the Insights listing via the trailing-underscore route convention; articles must render their own body and a single self-canonical rather than inherit the listing page.
 - Keep scroll reveals in the shared marketing main wrapper as client-only progressive enhancement; preserve initial content visibility and disable reveals for reduced motion so public animations never affect CRM workflows.
 - Exclude Bun test modules from the browser application's TypeScript program and run them with Bun separately; Bun's global fetch extensions otherwise conflict with generated Cloud clients.
+- Keep invoice balances and statuses in database triggers (`crm_apply_payment`, `crm_invoice_status`); the dashboard records payments as rows and must not write `paid` or `status` from payment screens, or totals will double-count.
+- Show Overdue invoices and follow-ups as computed states from due dates in the dashboard, not stored statuses; stored values go stale overnight.
+- Keep CRM schema changes additive and apply each migration to the Cloud database before merging dashboard code that reads its columns.
